@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day Babaa 💙</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Trebuchet MS',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#d8e8ff,#f5f9ff);
+overflow:hidden;
+}
+
+.screen{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+color:#1b4f9c;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+max-width:600px;
+margin:15px auto;
+line-height:1.6;
+}
+
+.btn{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#4a90e2;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-15px);}
+}
+
+img{
+max-width:300px;
+width:90%;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+margin:15px;
+}
+
+.envelopes{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.envelope{
+width:120px;
+height:90px;
+background:#fff;
+position:relative;
+cursor:pointer;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+.envelope:hover{
+transform:scale(1.1);
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+border-left:60px solid transparent;
+border-right:60px solid transparent;
+border-top:45px solid #d9ecff;
+}
+
+.photoScreen img{
+max-width:350px;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 6s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100px);
+}
+}
+
+.final{
+font-size:24px;
+color:#1b4f9c;
+font-weight:bold;
+}
+
+.small{
+font-size:18px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+<div class="gift" onclick="showScreen(2)">🎁</div>
+<h2>Open Me 💙</h2>
+</div>
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+<h1>Happy Father's Day Babaa💙</h1>
+
+<img src="cover.jpeg">
+
+<p>
+Thank you for being my superhero,
+my guide and my biggest supporter.
+</p>
+
+<button class="btn" onclick="showScreen(3)">
+Next Surprise →
+</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+
+<h1>Special Memories 💌</h1>
+
+<div class="envelopes">
+
+<div class="envelope" onclick="showPhoto(1)"></div>
+
+<div class="envelope" onclick="showPhoto(2)"></div>
+
+<div class="envelope" onclick="showPhoto(3)"></div>
+
+</div>
+
+<p style="margin-top:20px">
+Click each envelope ❤️
+</p>
+
+</div>
+
+<!-- PHOTO 1 -->
+<div class="screen photoScreen" id="photo1">
+<h1>Memory 1 💙</h1>
+
+<img src="dad1.jpeg">
+
+<p>
+Thank you for always being my safe place.
+</p>
+
+<button class="btn" onclick="showScreen(3)">
+Back
+</button>
+</div>
+
+<!-- PHOTO 2 -->
+<div class="screen photoScreen" id="photo2">
+<h1>Memory 2 ✨</h1>
+
+<img src="dad2.jpeg">
+
+<p>
+Thank you for all the laughter and beautiful moments and never saying no to anythingg
+</p>
+
+<button class="btn" onclick="showScreen(3)">
+Back
+</button>
+</div>
+
+<!-- PHOTO 3 -->
+<div class="screen photoScreen" id="photo3">
+<h1>Memory 3 ❤️</h1>
+
+<img src="dad3.jpeg">
+
+<p>
+No matter where life takes me,
+you will always be my hero.
+</p>
+
+<button class="btn" onclick="showScreen(4)">
+Final Surprise
+</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="screen4">
+
+<div class="final">
+❤️ Happy Father's Day Babaa ❤️
+</div>
+
+<p>
+Thank you for every sacrifice,
+every lesson,
+every smile,
+every support,
+and every hug.
+</p>
+
+<p>
+I am so lucky to be your daughter. I will work hard to make you proud 
+</p>
+
+<p class="small">
+from<br>
+Avani 💙
+</p>
+
+</div>
+
+<script>
+
+function showScreen(num){
+
+document.querySelectorAll('.screen')
+.forEach(s=>s.classList.remove('active'));
+
+document
+.getElementById('screen'+num)
+.classList.add('active');
+}
+
+function showPhoto(num){
+
+document.querySelectorAll('.screen')
+.forEach(s=>s.classList.remove('active'));
+
+document
+.getElementById('photo'+num)
+.classList.add('active');
+}
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement('div');
+
+heart.innerHTML='💙';
+
+heart.classList.add('heart');
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.animationDuration=
+(4+Math.random()*4)+'s';
+
+document.body.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
+```
